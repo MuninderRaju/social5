@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Paper-2 Social History - Part 5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff8e1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #795548, #a1887f); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #d7ccc8; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #bcaaa4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #795548; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #fff8e1; border-color: #795548; }
+        #submit-btn { width: 100%; padding: 15px; background: #795548; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #795548; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-2: Social Studies (History)</h1>
+        <p>Part 5: ప్రాచీన నాగరికతలు - వేద కాలం - జైన & బౌద్ధ మతాలు</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #3e2723; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు/Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #795548;">History Part 5 Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "సింధు నాగరికతలో బయల్పడిన అతిపెద్ద స్నానవాటిక (Great Bath) ఎక్కడ ఉంది? | Where was the Great Bath found in Indus Valley?", options: ["హరప్పా", "మొహంజొదారో | Mohenjo-daro", "లోథల్", "కాలీబంగన్"], correct: 1 },
+        { q: "సింధు నాగరికత ఏ కాలానికి చెందినది? | To which age does the Indus Valley Civilization belong?", options: ["రాతి యుగం", "ఇనుప యుగం", "కాంస్య యుగం | Bronze Age", "నూతన శిలా యుగం"], correct: 2 },
+        { q: "సింధు ప్రజలు ఏ దేశంతో వర్తక సంబంధాలు కలిగి ఉండేవారు? | With which country did Indus people have trade relations?", options: ["ఈజిప్ట్", "మెసొపొటేమియా | Mesopotamia", "చైనా", "గ్రీస్"], correct: 1 },
+        { q: "సింధు నాగరికతలో 'ఓడరేవు' (Dockyard) ఏ నగరంలో బయల్పడింది? | Which city had a dockyard in the Indus civilization?", options: ["హరప్పా", "లోథల్ | Lothal", "ధోలవీర", "సుర్కోటడ"], correct: 1 },
+        { q: "వేదాలలో అత్యంత పురాతనమైన వేదం ఏది? | Which is the oldest of the four Vedas?", options: ["యజుర్వేదం", "సామవేదం", "ఋగ్వేదం | Rig Veda", "అథర్వణ వేదం"], correct: 2 },
+        { q: "ఋగ్వేద కాలంలో ప్రజల ప్రధాన వృత్తి ఏమిటి? | Main occupation of people during the Rig Vedic period?", options: ["వ్యవసాయం", "పశుపోషణ | Cattle rearing", "వర్తకం", "చేతివృత్తులు"], correct: 1 },
+        { q: "జైన మతంలో మొత్తం ఎంతమంది తీర్థంకరులు ఉన్నారు? | How many Tirthankaras are there in Jainism?", options: ["12", "23", "24", "10"], correct: 2 },
+        { q: "మొదటి జైన తీర్థంకరుడు ఎవరు? | Who was the first Tirthankara of Jainism?", options: ["పార్శ్వనాథుడు", "వర్ధమాన మహావీరుడు", "రిషభనాథుడు | Rishabhanatha", "అరిష్టనేమి"], correct: 2 },
+        { q: "గౌతమ బుద్ధుడు ఎక్కడ జ్ఞానోదయం పొందాడు? | Where did Gautama Buddha attain enlightenment?", options: ["సారనాథ్", "బోధ్ గయ | Bodh Gaya", "లుంబిని", "కుశీనగరం"], correct: 1 },
+        { q: "బౌద్ధ మత గ్రంథాలను ఏమని పిలుస్తారు? | What are the sacred texts of Buddhism called?", options: ["అంగాలు", "త్రిపీటకాలు | Tripitakas", "వేదాలు", "ఉపనిషత్తులు"], correct: 1 },
+        { q: "బుద్ధుడు తన మొదటి బోధనను ఎక్కడ చేశాడు? | Where did Buddha give his first sermon?", options: ["బోధ్ గయ", "సారనాథ్ | Sarnath", "శ్రావస్తి", "పాటలీపుత్రం"], correct: 1 },
+        { q: "జైన మత స్థాపకుడు ఎవరు? | Who is the founder of Jainism (as per tradition)?", options: ["రిషభదేవుడు | Rishabhadev", "మహావీరుడు", "గౌతముడు", "అశోకుడు"], correct: 0 },
+        { q: "వర్ధమాన మహావీరుడు ఎక్కడ జన్మించాడు? | Where was Vardhamana Mahavira born?", options: ["పావపురి", "కుందగ్రామం | Kundagrama", "లుంబిని", "వైశాలి"], correct: 1 },
+        { q: "బౌద్ధ మతంలో 'నిర్వాణం' అంటే ఏమిటి? | What does 'Nirvana' mean in Buddhism?", options: ["జన్మరాహిత్యం | Freedom from the cycle of birth", "మరణం", "స్వర్గం", "ధనం"], correct: 0 },
+        { q: "సత్యమేవ జయతే అనే పదం ఏ ఉపనిషత్తు నుండి తీసుకోబడింది? | From which Upanishad is 'Satyamev Jayate' taken?", options: ["కఠోపనిషత్తు", "ముండకోపనిషత్తు | Mundaka Upanishad", "ఈశోపనిషత్తు", "బృహదారణ్యకోపనిషత్తు"], correct: 1 },
+        { q: "గాయత్రీ మంత్రం ఏ వేదంలో ఉంది? | In which Veda is the Gayatri Mantra found?", options: ["ఋగ్వేదం | Rig Veda", "సామవేదం", "యజుర్వేదం", "అథర్వణ వేదం"], correct: 0 },
+        { q: "జైన మతంలోని ఐదు మహావ్రతాలలో 'అపరిగ్రహం' అంటే ఏమిటి? | What does 'Aparigraha' mean in Jainism?", options: ["అహింస", "దొంగతనం చేయరాదు", "ఆస్తిని కూడబెట్టరాదు | Non-possession", "సత్యం"], correct: 2 },
+        { q: "బౌద్ధ మత శాఖలు ఏవి? | Which are the sects of Buddhism?", options: ["శ్వేతాంబర, దిగంబర", "హీనయాన, మహాయాన | Hinayana & Mahayana", "వైష్ణవ, శైవ", "ఏదీ కాదు"], correct: 1 },
+        { q: "సింధు ప్రజలు పూజించిన దైవం ఎవరు? | Which deity did Indus people worship?", options: ["ఇంద్రుడు", "పశుపతి | Pashupati", "విష్ణువు", "వరుణుడు"], correct: 1 },
+        { q: "హరప్పా నాగరికతను కనుగొన్నది ఎవరు? | Who discovered the Harappan civilization?", options: ["ఆర్.డి. బెనర్జీ", "దయా రామ్ సాహ్ని | Daya Ram Sahni", "జాన్ మార్షల్", "మార్టిమర్ వీలర్"], correct: 1 },
+        { q: "ఆర్య అనే పదానికి అర్థం ఏమిటి? | What does the word 'Arya' mean?", options: ["యోధుడు", "పూజారి", "గొప్ప వ్యక్తి/నాగరికుడు | Noble/Civilized", "రైతు"], correct: 2 },
+        { q: "వార్ణాశ్రమ ధర్మాలలో మొదటిది ఏది? | Which is the first stage of Ashrama dharma?", options: ["గృహస్థాశ్రమం", "బ్రహ్మచర్యం | Brahmacharya", "వానప్రస్థాశ్రమం", "సన్యాసాశ్రమం"], correct: 1 },
+        { q: "సంగీతానికి మూలమైన వేదం ఏది? | Which Veda is the source of Indian music?", options: ["ఋగ్వేదం", "సామవేదం | Sama Veda", "యజుర్వేదం", "అథర్వణ వేదం"], correct: 1 },
+        { q: "సింధు ప్రజలకు తెలియని జంతువు ఏది? | Which animal was unknown to the Indus people?", options: ["ఎద్దు", "ఏనుగు", "గుర్రం | Horse", "మేక"], correct: 2 },
+        { q: "బుద్ధుని చిన్ననాటి పేరు ఏమిటి? | What was the childhood name of Buddha?", options: ["రాహులుడు", "సిద్ధార్థుడు | Siddhartha", "వర్ధమానుడు", "శుద్ధోధనుడు"], correct: 1 },
+        { q: "సింధు నాగరికత ఏ నది తీరాన వికసించింది? | Near which river did the Indus civilization flourish?", options: ["గంగ", "సింధు | Indus", "యమున", "నర్మద"], correct: 1 },
+        { q: "బౌద్ధ మతంలో 'అష్టాంగ మార్గాలు' దేనిని సూచిస్తాయి? | What do the 'Eightfold Path' in Buddhism represent?", options: ["యుద్ధ నీతి", "సరైన జీవన మార్గం | Right way of living", "రాజకీయాలు", "పూజా పద్ధతులు"], correct: 1 },
+        { q: "ఋగ్వేదంలో ఎన్ని శ్లోకాలు (Suktas) ఉన్నాయి? | How many hymns (Suktas) are there in Rig Veda?", options: ["1000", "1028 | 1028", "1500", "2000"], correct: 1 },
+        { q: "జైన మత శాఖలు ఏవి? | Which are the sects of Jainism?", options: ["హీనయాన, మహాయాన", "శ్వేతాంబర, దిగంబర | Shvetambara & Digambara", "వీరశైవ", "ఏదీ కాదు"], correct: 1 },
+        { q: "బుద్ధుడు ఎక్కడ మరణించాడు (మహా పరినిర్యాణం)? | Where did Buddha die?", options: ["లుంబిని", "వైశాలి", "కుశీనగరం | Kushinagar", "పాటలీపుత్రం"], correct: 2 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q ${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
